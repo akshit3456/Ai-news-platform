@@ -47,7 +47,7 @@ npm install
 npm run dev
 ```
 
-App: http://localhost:5173
+App: https://ai-news-platform-alpha.vercel.app
 
 ## Usage
 

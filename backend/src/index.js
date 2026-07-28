@@ -8,8 +8,14 @@ const entryRoutes = require('./routes/entries');
 
 const app = express();
 
+const clientUrl = (process.env.CLIENT_URL || 'https://ai-news-platform-alpha.vercel.app').replace(
+  /\/$/,
+  ''
+);
+
 const allowedOrigins = [
-  process.env.CLIENT_URL || 'http://localhost:5173',
+  clientUrl,
+  'https://ai-news-platform-alpha.vercel.app',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
 ].filter(Boolean);

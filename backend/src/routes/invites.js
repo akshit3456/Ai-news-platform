@@ -35,7 +35,10 @@ router.post(
       return res.status(409).json({ message: 'A user with this email already exists' });
     }
 
-    const platformUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+    const platformUrl = (process.env.CLIENT_URL || 'https://ai-news-platform-alpha.vercel.app').replace(
+      /\/$/,
+      ''
+    );
     const loginUrl = `${platformUrl}/login`;
     const signupUrl = `${platformUrl}/signup`;
     const token = crypto.randomBytes(32).toString('hex');
